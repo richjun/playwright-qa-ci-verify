@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "QA 없는 소규모 팀을 위한 Playwright 회귀테스트 실행팩 (데모 앱 + 테스트 + CI)",
+  "description": "Playwright 회귀테스트 자동화 예제 프로젝트 (데모 앱 + 테스트 + CI)",
   "scripts": {
     "app": "node demo-app/server.mjs",
     "test": "playwright test",

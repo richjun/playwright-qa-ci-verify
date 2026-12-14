@@ -1,8 +1,8 @@
 > 이 저장소는 Playwright 회귀테스트 예제 프로젝트를 GitHub Actions 클라우드 러너에서 실제로 실행해 확인하는 자리입니다. 데모 앱과 테스트, 워크플로가 한 저장소에 들어 있습니다.
 
-# QA 없는 소규모 팀을 위한 AI + Playwright 회귀테스트 자동화 실행팩
+# QA 없는 개발팀의 Playwright 회귀테스트 자동화 실전 가이드 — 예제 프로젝트
 
-전자책 본문은 상위 폴더의 `manuscript.md`에 있습니다. 이 폴더(`pack/`)는 그대로 실행되는 저장소입니다.
+이 저장소는 그대로 실행되는 예제 프로젝트입니다. 30초 요약은 아래와 같습니다.
 
 ## 30초 요약
 
@@ -51,7 +51,7 @@ npx playwright test --config probe.config.ts probes/04-flaky-fixed-wait.spec.ts 
 
 ## 검증 기록
 
-셋업 1개와 테스트 17개가 로컬 실행과 GitHub Actions 러너(Linux, Windows)에서 모두 통과했습니다. 로그인이 필요한 테스트는 `tests/auth.setup.ts`가 저장한 `playwright/.auth/admin.json` 상태로 시작합니다(저장소에는 올리지 않습니다). 실행 환경, 러너별 소요 시간, 실행 ID는 여기 저장소의 Actions 탭에 남아 있습니다.
+셋업 1개와 테스트 17개가 로컬 실행과 GitHub Actions 러너(우분투 잡 33초, 윈도우 잡 52초)에서 모두 통과했습니다. 로그인이 필요한 테스트는 `tests/auth.setup.ts`가 저장한 `playwright/.auth/admin.json` 상태로 시작합니다(저장소에는 올리지 않습니다). 러너별 소요 시간과 실행 ID는 이 저장소의 Actions 탭에 남아 있습니다.
 
 ## 사용 범위
 
