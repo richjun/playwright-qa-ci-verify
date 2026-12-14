@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>릴리스 체크리스트 보드 (데모)</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="wrap">
+    <h1>릴리스 체크리스트 보드</h1>
+    <p class="lead">테스트 대상 데모 앱입니다. 계정: <code>admin / admin123</code> (관리자), <code>minji / user123</code> (일반)</p>
+
+    <section id="login-view" data-testid="login-view">
+      <form id="login-form" data-testid="login-form" novalidate>
+        <label for="user-id">아이디</label>
+        <input id="user-id" name="userId" data-testid="login-id" autocomplete="username" />
+        <label for="user-pw">비밀번호</label>
+        <input id="user-pw" name="password" type="password" data-testid="login-password" autocomplete="current-password" />
+        <button type="submit" data-testid="login-submit">로그인</button>
+        <p class="error" data-testid="login-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section id="board-view" data-testid="board-view" hidden>
+      <header class="board-head">
+        <p data-testid="who">로그인하지 않음</p>
+        <button type="button" data-testid="logout">로그아웃</button>
+      </header>
+
+      <form id="new-task-form" data-testid="new-task-form" novalidate>
+        <input id="new-task-title" data-testid="new-task-title" placeholder="할 일을 입력하세요" />
+        <button type="submit" data-testid="add-task">추가</button>
+        <p class="error" data-testid="form-error" role="alert" hidden></p>
+      </form>
+
+      <div class="filters">
+        <input id="search" data-testid="search" placeholder="검색" />
+        <button type="button" data-testid="filter-all" data-state="all">전체</button>
+        <button type="button" data-testid="filter-todo" data-state="todo">할 일</button>
+        <button type="button" data-testid="filter-done" data-state="done">완료</button>
+        <span data-testid="visible-count">0개</span>
+      </div>
+
+      <ul id="task-list" data-testid="task-list"></ul>
+      <p data-testid="empty-state" hidden>조건에 맞는 항목이 없습니다.</p>
+
+      <section class="pay">
+        <h2>결제 테스트</h2>
+        <p class="lead">성공/실패 응답을 테스트에서 가로채는 예제입니다. 실제 서버도 <code>/api/pay</code>를 제공합니다.</p>
+        <button type="button" data-testid="pay-button">4,900원 결제</button>
+        <p data-testid="pay-result" role="status"></p>
+      </section>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

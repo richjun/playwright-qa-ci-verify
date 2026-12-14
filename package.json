@@ -1,0 +1,18 @@
+{
+  "name": "qa-regression-pack",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "QA 없는 소규모 팀을 위한 Playwright 회귀테스트 실행팩 (데모 앱 + 테스트 + CI)",
+  "scripts": {
+    "app": "node demo-app/server.mjs",
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:ci": "playwright test --reporter=line,html",
+    "report": "playwright show-report",
+    "install:browser": "playwright install --with-deps chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0"
+  }
+}
