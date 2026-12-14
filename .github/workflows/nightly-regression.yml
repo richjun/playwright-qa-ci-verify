@@ -1,0 +1,43 @@
+name: Nightly regression
+on:
+  schedule:
+    - cron: '0 18 * * *' # UTC 18:00 = KST 03:00
+  workflow_dispatch:
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: 전체 회귀 (재시도 1회 포함)
+        env:
+          CI: 'true'
+        run: npx playwright test --reporter=html --fail-on-flaky-tests
+      - name: 결과 아티팩트
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regression-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+      - name: 실패 시 이슈로 알리기
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = `야간 회귀 실패 ${new Date().toISOString().slice(0, 10)}`;
+            const body = '야간 회귀 테스트가 실패했습니다. 워크플로 아티팩트의 playwright-report를 확인하세요.';
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title,
+              body,
+            });
