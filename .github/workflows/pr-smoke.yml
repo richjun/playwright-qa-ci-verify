@@ -1,0 +1,27 @@
+name: PR smoke
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: 스모크 테스트
+        run: npx playwright test --grep @smoke --reporter=github,html --fail-on-flaky-tests
+      - name: 실패 시 trace·스크린샷·영상 첨부
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-artifacts
+          path: |
+            test-results/
+            playwright-report/
+          retention-days: 7
