@@ -1,0 +1,30 @@
+name: Windows runner check
+# 검증 전용 워크플로. 책 본문의 워크플로 2개(pr-smoke, nightly-regression)는 리눅스 러너 기준이고,
+# 이 파일은 같은 단계가 윈도우 러너에서도 도는지 확인하려고 따로 둔다. 수동 실행만 지원한다.
+on:
+  workflow_dispatch:
+
+jobs:
+  regression-windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      # 윈도우 러너에는 --with-deps가 없다(리눅스 전용). 브라우저만 설치한다.
+      - run: npx playwright install chromium
+      - name: 전체 회귀 (재시도 1회 포함)
+        shell: bash
+        run: npx playwright test --reporter=github,html --fail-on-flaky-tests
+      - name: 결과 아티팩트
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
