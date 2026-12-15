@@ -1,7 +1,7 @@
 name: Nightly regression
 on:
   schedule:
-    - cron: '12 6 * * *'
+    - cron: '17 18 * * *' # UTC 18:17 = KST 03:17
   workflow_dispatch:
 
 jobs:
